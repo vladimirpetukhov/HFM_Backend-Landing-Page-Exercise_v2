@@ -1,0 +1,38 @@
+<form method="post" id="registrationForm" novalidate>
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-md-6 mb-3">{{ form.first_name.label_tag }} {{ form.first_name }}</div>
+        <div class="col-md-6 mb-3">{{ form.last_name.label_tag }} {{ form.last_name }}</div>
+    </div>
+    
+    <div class="mb-3">{{ form.email.label_tag }} {{ form.email }}</div>
+    
+    <div class="mb-3">{{ form.country.label_tag }} {{ form.country }}</div>
+    
+    <div class="row">
+        <div class="col-4 mb-3">{{ form.country_code.label_tag }} {{ form.country_code }}</div>
+        <div class="col-8 mb-3">{{ form.phone_number.label_tag }} {{ form.phone_number }}</div>
+    </div>
+    
+    <div class="mb-3">{{ form.password.label_tag }} {{ form.password }}</div>
+
+    <button type="submit" class="btn btn-danger w-100">Sign Up</button>
+</form>
+
+<script>
+    const countryMap = {
+        'UK': '+44',
+        'CY': '+357',
+        'GR': '+30'
+    };
+
+    const countryDropdown = document.getElementById('id_country');
+    const codeField = document.getElementById('id_country_code');
+
+    if (countryDropdown) {
+        countryDropdown.addEventListener('change', function() {
+            const selectedCountry = this.value;
+            codeField.value = countryMap[selectedCountry] || '';
+        });
+    }
+</script>
